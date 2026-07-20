@@ -1,29 +1,28 @@
 resource "exoscale_private_network" "this" {
-  name = "vpc-dev-001"
-  zone = "ch-gva-2"
+  name = var.private_network_name
+  zone = var.zone
 
-  description = ""
-  netmask     = "255.255.255.192"
-  start_ip    = "10.101.0.1"
-  end_ip      = "10.101.0.61"
-  labels      = {}
+  description = var.private_network_description
+  netmask     = var.netmask
+  start_ip    = var.start_ip
+  end_ip      = var.end_ip
+  labels      = merge(var.common_labels, var.private_network_labels)
 }
 
 resource "exoscale_sks_cluster" "this" {
-  name = "sks-dev-001"
-  zone = "ch-gva-2"
+  name = var.sks_cluster_name
+  zone = var.zone
 
-  service_level                 = "starter"
-  auto_upgrade                  = false
-  cni                           = "calico"
-  create_default_security_group = false
-  description                   = ""
-  enable_karpenter              = false
-  enable_kube_proxy             = true
-  exoscale_ccm                  = true
-  exoscale_csi                  = false
-  feature_gates                 = []
-  labels                        = {}
-  metrics_server                = true
-  version                       = "1.36.2"
+	service_level                 = var.service_level
+  auto_upgrade                  = var.auto_upgrade
+  cni                           = var.cni
+  description                   = var.sks_cluster_description
+  enable_karpenter              = var.enable_karpenter
+  enable_kube_proxy             = var.enable_kube_proxy
+  exoscale_ccm                  = var.exoscale_ccm
+  exoscale_csi                  = var.exoscale_csi
+  feature_gates                 = var.feature_gates
+  labels                        = merge(var.common_labels, var.sks_cluster_labels)
+  metrics_server                = var.metrics_server
+  version                       = var.sks_cluster_control_plane_version
 }
